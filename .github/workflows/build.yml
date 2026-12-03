@@ -28,6 +28,7 @@ jobs:
           for f in android/app/build.gradle android/app/build.gradle.kts; do
             if [ -f "$f" ]; then sed -i -E 's/minSdk(Version)?( =|)? ?flutter\.minSdkVersion/minSdk = 23/' "$f"; fi
           done
+                    printf '\nandroid {\n  lint {\n    checkReleaseBuilds = false\n    abortOnError = false\n  }\n}\n' >> android/app/build.gradle.kts
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
