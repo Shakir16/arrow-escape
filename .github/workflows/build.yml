@@ -29,6 +29,24 @@ jobs:
             if [ -f "$f" ]; then sed -i -E 's/minSdk(Version)?( =|)? ?flutter\.minSdkVersion/minSdk = 23/' "$f"; fi
           done
           printf '\nandroid {\n  lint {\n    checkReleaseBuilds = false\n    abortOnError = false\n  }\n}\n' >> android/app/build.gradle.kts
+          cat >> android/app/build.gradle.kts << 'KTS'
+          android {
+              buildTypes {
+                  getByName("release") {
+                      isMinifyEnabled = false
+                      isShrinkResources = false
+                      proguardFiles("proguard-rules.pro")
+                  }
+              }
+          }
+          KTS
+          cat > android/app/proguard-rules.pro << 'PRO'
+          -keep class androidx.work.** { *; }
+          -keep class androidx.room.** { *; }
+          -keep class * extends androidx.room.RoomDatabase { *; }
+          -keep class com.google.android.gms.ads.** { *; }
+          -dontwarn androidx.work.**
+          PRO
       - run: flutter pub get
       - run: cat android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release --no-shrink
