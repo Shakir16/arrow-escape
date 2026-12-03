@@ -170,7 +170,7 @@ class _GameState extends State<Game> with SingleTickerProviderStateMixin {
       });
 
   void _tick(Duration d) {
-    final dt = ((d - _last).inMicroseconds / 1e6).clamp(0.0, 0.05);
+    final double dt = ((d - _last).inMicroseconds / 1e6).clamp(0.0, 0.05).toDouble();
     _last = d;
     var active = false;
     for (final a in arrows) {
@@ -180,7 +180,7 @@ class _GameState extends State<Game> with SingleTickerProviderStateMixin {
         active = true;
       }
       if (a.shake > 0) {
-        a.shake = max(0, a.shake - dt * 3);
+        a.shake = max(0.0, a.shake - dt * 3);
         active = true;
       }
     }
@@ -426,7 +426,7 @@ class BoardPainter extends CustomPainter {
       final dist = a.exit < 0 ? 0.0 : a.exit * a.exit * (n + 6) * cell;
       final sh = sin(a.shake * 28) * a.shake * cell * .15;
       final off = Offset(dx * dist + (dy != 0 ? sh : 0), dy * dist + (dy == 0 ? sh : 0));
-      final col = Color.lerp(a.color, Colors.redAccent, a.shake.clamp(0.0, 1.0))!;
+      final col = Color.lerp(a.color, Colors.redAccent, a.shake.clamp(0.0, 1.0).toDouble())!;
       Offset ctr(Point<int> p) => Offset((p.x + .5) * cell, (p.y + .5) * cell) + off;
 
       final path = Path()..moveTo(ctr(a.cells.first).dx, ctr(a.cells.first).dy);
