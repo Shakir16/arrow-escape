@@ -28,9 +28,10 @@ jobs:
           for f in android/app/build.gradle android/app/build.gradle.kts; do
             if [ -f "$f" ]; then sed -i -E 's/minSdk(Version)?( =|)? ?flutter\.minSdkVersion/minSdk = 23/' "$f"; fi
           done
-                    printf '\nandroid {\n  lint {\n    checkReleaseBuilds = false\n    abortOnError = false\n  }\n}\n' >> android/app/build.gradle.kts
+          printf '\nandroid {\n  lint {\n    checkReleaseBuilds = false\n    abortOnError = false\n  }\n}\n' >> android/app/build.gradle.kts
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: cat android/app/src/main/AndroidManifest.xml
+      - run: flutter build apk --release --no-shrink
       - uses: actions/upload-artifact@v4
         with:
           name: arrow-escape-apk
